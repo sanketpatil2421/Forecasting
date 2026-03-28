@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Retail Demand Forecaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .upload-section { margin-bottom: 20px; text-align: center; }
+        .upload-label { display: block; margin-bottom: 8px; font-weight: 500; color: #555; }
+        .file-input { 
+            display: block; margin: 0 auto 15px; padding: 10px; 
+            border: 2px dashed #3498db; border-radius: 8px; background: #f8f9ff;
+            width: 300px; font-size: 14px;
+        }
+        .file-input:hover { border-color: #2980b9; background: #f0f4ff; }
+        .file-input::file-selector-button { 
+            background: #3498db; color: white; padding: 8px 16px; border: none; 
+            border-radius: 5px; cursor: pointer; margin-right: 10px;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Store Sales Forecaster</h1>
+            <p>Kaggle Store Sales Dataset | Prophet Model | RMSE: <span id="rmse-val">-</span></p>
+        </header>
+        
+<div class="upload-section">
+            <label for="csvUpload" class="upload-label">📁 Upload CSV for New Forecast (date,sales,onpromotion):</label>
+            <input type="file" id="csvUpload" accept=".csv" class="file-input">
+        </div>
+        <button id="forecastBtn" class="forecast-btn">
+            🔮 Generate Forecast
+        </button>
+        
+        <div id="chart-container">
+            <canvas id="forecastChart"></canvas>
+        </div>
+        
+        <div id="metrics" class="metrics">
+            <div class="metric">
+                <span>RMSE</span>
+                <strong id="rmse">Loading...</strong>
+            </div>
+            <div class="metric">
+                <span>MAPE</span>
+                <strong id="mape">Loading...</strong>
+            </div>
+        </div>
+        
+        <div class="info">
+            <p>✅ Uses promotions, weekly/yearly seasonality</p>
+            <p>📈 Forecasts next 30 days from your train.csv</p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Retail Demand Forecaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Store Sales Forecaster</h1>
+            <p>Kaggle Store Sales Dataset | Prophet Model | RMSE: <span id="rmse-val">-</span></p>
+        </header>
+        
+        <button id="forecastBtn" class="forecast-btn">
+            🔮 Generate 30-Day Forecast
+        </button>
+        
+        <div id="chart-container">
+            <canvas id="forecastChart"></canvas>
+        </div>
+        
+        <div id="metrics" class="metrics">
+            <div class="metric">
+                <span>RMSE</span>
+                <strong id="rmse">Loading...</strong>
+            </div>
+            <div class="metric">
+                <span>MAPE</span>
+                <strong id="mape">Loading...</strong>
+            </div>
+        </div>
+        
+        <div class="info">
+            <p>✅ Uses promotions, weekly/yearly seasonality</p>
+            <p>📈 Forecasts next 30 days from your train.csv</p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
